@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sakamichi MBTI Soulmate</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap');
+
+:root{
+--bg:#090b14;
+--panel:#121725;
+--text:#f5f5fb;
+--muted:#a9aec0;
+--line:#293044;
+--accent:#a88cff;
+--nogi:#41125c;
+--sakura:#e58db6;
+--hina:#5061ff;
+--group-accent:#ffffff;
+--group-glow:#30204d
+}
+
+*{box-sizing:border-box}
+
+body{
+margin:0;
+background:
+radial-gradient(circle at 15% 0%,var(--group-glow) 0,transparent 38%),
+radial-gradient(circle at 90% 15%,#173b3a 0,transparent 28%),
+var(--bg);
+color:var(--text);
+font-family:"DM Sans",sans-serif;
+min-height:100vh
+}
+
+button,input{font:inherit}
+button{cursor:pointer}
+
+.wrap{
+width:min(1040px,92%);
+margin:auto;
+padding:28px 0 64px
+}
+
+.top{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:14px;
+margin-bottom:28px
+}
+
+.brand{
+font-weight:900;
+letter-spacing:.13em;
+font-size:13px;
+color:#d8d2ff
+}
+
+.lang{
+background:#171d2d;
+border:1px solid var(--line);
+color:var(--text);
+padding:10px 13px;
+border-radius:12px
+}
+
+.hero{
+text-align:center;
+margin:34px auto 28px;
+max-width:720px
+}
+
+.eyebrow{
+font-size:11px;
+letter-spacing:.24em;
+color:#bcb3ff;
+font-weight:800
+}
+
+.hero h1{
+font-size:clamp(34px,7vw,64px);
+line-height:1.02;
+margin:12px 0;
+background:linear-gradient(90deg,#fff,#c7bfff,#9ce4d7);
+background-clip:text;
+color:transparent;
+letter-spacing:-.045em
+}
+
+.hero p{
+color:var(--muted);
+line-height:1.7;
+margin:0 auto;
+max-width:580px
+}
+
+.panel{
+background:linear-gradient(145deg,rgba(24,31,49,.96),rgba(15,19,31,.96));
+border:1px solid var(--line);
+border-radius:24px;
+padding:clamp(18px,4vw,30px);
+box-shadow:0 18px 60px #0005
+}
+
+.section-title{
+font-size:20px;
+margin:0 0 7px
+}
+
+.sub{
+color:var(--muted);
+font-size:13px;
+line-height:1.6;
+margin:0 0 18px
+}
+
+.groups{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:12px
+}
+
+.group{
+border:1px solid var(--line);
+background:#0d1220;
+border-radius:18px;
+padding:18px 12px;
+color:var(--text);
+text-align:left;
+transition:.2s
+}
+
+.group:hover,.group.selected{
+transform:translateY(-2px);
+border-color:var(--g);
+box-shadow:0 0 0 1px var(--g) inset
+}
+
+.group .dot{
+width:10px;
+height:10px;
+border-radius:50%;
+background:var(--g);
+display:inline-block;
+margin-right:7px
+}
+
+.group strong{
+display:block;
+font-size:17px;
+margin:5px 0
+}
+
+.group small{color:var(--muted)}
+
+.field{
+display:block;
+margin:18px 0 0
+}
+
+.field span{
+display:block;
+color:var(--muted);
+font-size:13px;
+margin-bottom:8px
+}
+
+.field input{
+width:100%;
+background:#0b1020;
+border:1px solid var(--line);
+border-radius:12px;
+padding:13px 14px;
+color:var(--text);
+outline:none
+}
+
+.field input:focus{border-color:#a99cff}
+
+.primary,.secondary{
+border:0;
+border-radius:13px;
+padding:13px 18px;
+font-weight:800
+}
+
+.primary{
+background:linear-gradient(100deg,var(--group-accent),#d4caff);
+color:#101321
+}
+
+.secondary{
+background:#20283a;
+color:var(--text);
+border:1px solid var(--line)
+}
+
+.actions{
+display:flex;
+gap:10px;
+flex-wrap:wrap;
+margin-top:20px
+}
+
+.primary:disabled{
+opacity:.35;
+cursor:not-allowed
+}
+
+.hidden{display:none!important}
+
+.progress{
+height:7px;
+background:#252d40;
+border-radius:9px;
+overflow:hidden;
+margin:16px 0 24px
+}
+
+.progress>div{
+height:100%;
+background:linear-gradient(90deg,#a08dff,#65d3c0);
+width:0;
+transition:.25s
+}
+
+.qtop{
+display:flex;
+justify-content:space-between;
+color:var(--muted);
+font-size:12px
+}
+
+.question{
+font-size:clamp(22px,4vw,31px);
+line-height:1.3;
+margin:12px 0 22px
+}
+
+.choices{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:12px
+}
+
+.choice{
+background:#0d1322;
+color:var(--text);
+border:1px solid var(--line);
+border-radius:16px;
+padding:18px;
+text-align:left;
+min-height:100px;
+line-height:1.5
+}
+
+.choice:hover{
+border-color:#a99cff;
+background:#171d31
+}
+
+.choice b{
+display:block;
+color:#c9c1ff;
+font-size:12px;
+margin-bottom:8px
+}
+
+.result-head{text-align:center}
+
+.pill{
+display:inline-block;
+border:1px solid #5b527f;
+color:#d8d0ff;
+background:#282044;
+border-radius:99px;
+padding:7px 12px;
+font-size:11px;
+font-weight:800;
+letter-spacing:.12em
+}
+
+.result-head h2{
+font-size:clamp(30px,6vw,48px);
+margin:12px 0 5px
+}
+
+.mbti{
+font-size:clamp(48px,10vw,76px);
+font-weight:950;
+letter-spacing:.08em;
+background:linear-gradient(90deg,#b9aaff,#8be1d2);
+background-clip:text;
+color:transparent
+}
+
+.muted{color:var(--muted)}
+
+.soulmate{
+margin:24px 0;
+background:linear-gradient(120deg,var(--group-glow),#151c2b);
+border:1px solid var(--group-accent);
+border-radius:20px;
+padding:22px
+}
+
+.soulmate h3{margin:0 0 8px}
+
+.score{
+font-size:42px;
+font-weight:900;
+color:var(--group-accent)
+}
+
+.note{
+font-size:11px;
+color:var(--muted);
+line-height:1.6;
+margin-top:16px
+}
+
+.member-photo-box{
+display:flex;
+flex-direction:column;
+align-items:center;
+gap:14px;
+margin:24px auto 4px
+}
+
+.member-profile{
+display:flex;
+align-items:center;
+justify-content:center;
+gap:22px;
+width:min(100%,620px);
+text-align:left
+}
+
+.member-info{
+text-align:left;
+min-width:0
+}
+
+.member-info #topMember{
+font-size:clamp(20px,3vw,28px);
+font-weight:850;
+line-height:1.2;
+overflow-wrap:anywhere
+}
+
+.member-photo-frame{
+flex:0 0 220px;
+width:220px;
+height:280px;
+border:1px dashed var(--group-accent);
+border-radius:20px;
+background:#0b1020;
+display:grid;
+place-items:center;
+overflow:hidden
+}
+
+.member-photo{
+width:100%;
+height:100%;
+object-fit:cover
+}
+
+.photo-placeholder{
+font-size:64px;
+color:var(--group-accent)
+}
+
+.upload-label{
+display:inline-block;
+padding:12px 16px;
+border:1px solid var(--group-accent);
+border-radius:12px;
+color:var(--text);
+font-weight:750;
+cursor:pointer;
+background:#151b2b
+}
+
+.upload-label:hover{background:var(--group-glow)}
+
+.footer{
+text-align:center;
+color:#737b91;
+font-size:11px;
+margin-top:24px
+}
+
+.canvas-wrap,.photo-input{display:none}
+
+h1,h2,h3,.brand,.section-title,.group strong,
+.result-head h2,.mbti,.score,#topMember,
+.primary,.upload-label{
+font-family:"Outfit","DM Sans",sans-serif
+}
+
+body,button,input,select,textarea{
+letter-spacing:.01em
+}
+
+.section-title,.soulmate h3{
+letter-spacing:-.02em
+}
+
+@media(max-width:650px){
+.groups{grid-template-columns:1fr}
+.choices{grid-template-columns:1fr}
+.top{align-items:flex-start}
+.wrap{padding-top:18px}
+.member-profile{
+flex-direction:column;
+gap:14px;
+text-align:center
+}
+.member-info{text-align:center}
+.member-photo-frame{
+flex-basis:auto;
+width:min(100%,240px);
+height:300px
+}
+}
+</style>
+</head>
+
+<body>
+<div class="wrap">
+
+<header class="top">
+<div class="brand">✦ SAKAMICHI MBTI TEST</div>
+<select class="lang" id="language" aria-label="Language">
+<option value="en">English</option>
+<option value="ja">日本語</option>
+</select>
+</header>
+
+<section class="hero">
+<div class="eyebrow">PERSONALITY MATCH EXPERIENCE</div>
+<h1>MBTI Soulmate</h1>
+<p id="heroText">Discover which active member from your chosen Sakamichi group shares the closest personality pattern with you.</p>
+</section>
+
+<section class="panel" id="start">
+<h2 class="section-title" id="chooseTitle">Choose your group</h2>
+<p class="sub" id="chooseSub">Each group has its own separate member ranking. Your results will never mix members from different groups.</p>
+
+<div class="groups">
+<button class="group" data-group="nogi" style="--g:var(--nogi)">
+<span class="dot"></span>
+<strong>Nogizaka46</strong>
+<small id="nogiCount">33 members</small>
+</button>
+
+<button class="group" data-group="sakura" style="--g:var(--sakura)">
+<span class="dot"></span>
+<strong>Sakurazaka46</strong>
+<small id="sakuraCount">31 members</small>
+</button>
+
+<button class="group" data-group="hina" style="--g:var(--hina)">
+<span class="dot"></span>
+<strong>Hinatazaka46</strong>
+<small id="hinaCount">26 members</small>
+</button>
+</div>
+
+<label class="field">
+<span id="nameLabel">Your name / username (required before starting)</span>
+<input id="username" maxlength="24" placeholder="Enter a display name" required>
+</label>
+
+<div class="actions">
+<button class="primary" id="begin" disabled>Start the 15 questions →</button>
+</div>
+
+<p class="note" id="startNote">For fun only. Member MBTI labels in this demo are illustrative fan-made placeholders, not official personality disclosures.</p>
+</section>
+
+<section class="panel hidden" id="quiz">
+<div class="qtop">
+<span id="groupLabel">NOGIZAKA46</span>
+<span id="counter">1 / 15</span>
+</div>
+
+<div class="progress"><div id="progressBar"></div></div>
+<div class="question" id="questionText"></div>
+<div class="choices" id="choices"></div>
+
+<div class="actions">
+<button class="secondary" id="back">← Back</button>
+</div>
+</section>
+
+<section class="panel hidden" id="results">
+
+<div class="result-head">
+<span class="pill" id="resultGroup">NOGIZAKA46</span>
+<h2 id="hello">Your result</h2>
+<div class="mbti" id="myType">INFP</div>
+<p class="muted" id="typeCaption">Your personality pattern</p>
+</div>
+
+<div class="soulmate">
+<h3 id="soulmateTitle">Your top soulmate</h3>
+<div class="score" id="topScore">85%</div>
+<p class="muted" id="scoreExplain">A playful similarity score based on the four MBTI dimensions.</p>
+</div>
+
+<div class="member-photo-box">
+
+<div class="member-profile">
+<div class="member-photo-frame" id="memberPhotoFrame">
+<div class="photo-placeholder" id="photoPlaceholder">✦</div>
+<img id="memberPhoto" alt="Uploaded soulmate member photo" class="member-photo hidden">
+</div>
+
+<div class="member-info">
+<div id="topMember">Member Name</div>
+<div class="muted" id="topMemberType">MBTI profile: ENFP</div>
+</div>
+</div>
+
+<label class="upload-label" id="uploadLabel" for="memberPhotoUpload">
+＋ Upload your member photo
+</label>
+
+<input class="photo-input" type="file" id="memberPhotoUpload" accept="image/*">
+
+<p class="note" id="photoHelp">Choose a photo from your device. It will appear in your result and downloaded Story.</p>
+</div>
+
+<p class="note" id="disclaimer">Important: member MBTI types shown here are demo fan interpretations, not official facts. Similarity percentages are entertainment scores, not scientific compatibility measurements.</p>
+
+<div class="actions">
+<button class="primary" id="download">↓ Download Story 1080 × 1920</button>
+<button class="secondary" id="again">Try again</button>
+<button class="secondary" id="home">Change group</button>
+</div>
+
+<p class="note" id="shareNote">Your story image is generated on this device. No account or upload is required.</p>
+</section>
+
+<canvas id="story" width="1080" height="1920" class="canvas-wrap"></canvas>
+
+<div class="footer">
+@Kindflove46 On Instagram · FAN PROJECT
+</div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+
+const members = {
+nogi: [
+["Kokone Atago","愛宕 心響"],
+["Mao Ioki","五百城 茉央"],
+["Teresa Ikeda","池田 瑛紗"],
+["Miku Ichinose","一ノ瀬 美空"],
+["Riria Ito","伊藤 理々杏"],
+["Nagi Inoue","井上 和"],
+["Renka Iwamoto","岩本 蓮加"],
+["Sakura Endo","遠藤 さくら"],
+["Hinano Okoshi","大越 ひなの"],
+["Hina Okamoto","岡本 姫奈"],
+["Aya Ogawa","小川 彩"],
+["Iroha Okuda","奥田 いろは"],
+["Reina Ozu","小津 玲奈"],
+["Akari Kaibe","海邉 朱莉"],
+["Haruka Kaki","賀喜 遥香"],
+["Saya Kanagawa","金川 紗耶"],
+["Sakura Kawasaki","川﨑 桜"],
+["Hina Kawabata","川端 晃菜"],
+["Haruka Kuromi","黒見 明香"],
+["Yuna Shibata","柴田 柚菜"],
+["Satsuki Sugawara","菅原 咲月"],
+["Yuuna Suzuki","鈴木 佑捺"],
+["Mitsuki Setoguchi","瀬戸口 心月"],
+["Mayu Tamura","田村 真佑"],
+["Ayame Tsutsui","筒井 あやめ"],
+["Nao Tomisato","冨里 奈央"],
+["Rio Nagashima","長嶋 凛桜"],
+["Aruno Nakanishi","中西 アルノ"],
+["Runa Hayashi","林 瑠奈"],
+["Mirine Masuda","増田 三莉音"],
+["Urumi Morihira","森平 麗心"],
+["Moeka Yada","矢田 萌華"],
+["Nao Yumiki","弓木 奈於"]
+],
+
+sakura: [
+["Konomi Asai","浅井 恋乃未"],
+["Rika Ishimori","石森 璃花"],
+["Hina Inaguma","稲熊 ひな"],
+["Hikari Endo","遠藤 光莉"],
+["Riko Endo","遠藤 理子"],
+["Rei Ozono","大園 玲"],
+["Akiho Onuma","大沼 晶保"],
+["Reina Odakura","小田倉 麗奈"],
+["Haru Katsumata","勝又 春"],
+["Minami Koike","小池 美波"],
+["Marino Kousaka","幸阪 茉里乃"],
+["Nagisa Kojima","小島 凪紗"],
+["Neo Sato","佐藤 愛桜"],
+["Airi Taniguchi","谷口 愛季"],
+["Hono Tamura","田村 保乃"],
+["Chihiro Nakagawa","中川 智尋"],
+["Yuzuki Nakashima","中嶋 優月"],
+["Karin Fujiyoshi","藤吉 夏鈴"],
+["Rina Matsuda","松田 里奈"],
+["Wako Matsumoto","松本 和子"],
+["Mio Matono","的野 美青"],
+["Itoha Mukai","向井 純葉"],
+["Yu Murai","村井 優"],
+["Miu Murayama","村山 美羽"],
+["Hiiro Meguro","目黒 陽色"],
+["Hikaru Morita","森田 ひかる"],
+["Rena Moriya","守屋 麗奈"],
+["Ui Yamakawa","山川 宇衣"],
+["Ten Yamasaki","山﨑 天"],
+["Shizuki Yamashita","山下 瞳月"],
+["Momomi Yamada","山田 桃実"]
+],
+
+hina: [
+["Tamaki Ishizuka","石塚 瑶季"],
+["Mizuki Ota","大田 美月"],
+["Manami Ono","大野 愛実"],
+["Saki Katayama","片山 紗希"],
+["Miku Kanemura","金村 美玖"],
+["Hinano Kamimura","上村 ひなの"],
+["Hinano Kuramori","蔵盛 妃那乃"],
+["Nao Kosaka","小坂 菜緒"],
+["Nanami Konishi","小西 夏菜実"],
+["Nina Sakai","坂井 新奈"],
+["Yu Sato","佐藤 優羽"],
+["Rio Shimizu","清水 理央"],
+["Izuki Shimoda","下田 衣珠季"],
+["Yoko Shogenji","正源司 陽子"],
+["Rika Takai","高井 俐香"],
+["Mikuni Takahashi","髙橋 未来虹"],
+["Kirari Takeuchi","竹内 希来里"],
+["Niko Tsurusaki","つるさき にこ"],
+["Honoka Hirao","平尾 帆夏"],
+["Mitsuki Hiraoka","平岡 海月"],
+["Kaho Fujishima","藤嶌 果歩"],
+["Sakura Matsuo","松尾 桜"],
+["Sumire Miyachi","宮地 すみれ"],
+["Marie Morimoto","森本 茉莉"],
+["Haruka Yamashita","山下 葉留花"],
+["Rina Watanabe","渡辺 莉奈"]
+]
+};
+
+// Illustrative fan-made demo types only.
+const demoTypes = [
+"ENFP","ISFJ","INTJ","ESFP",
+"INFP","ENTP","ISTJ","INFJ",
+"ESTP","ENFJ","INTP","ISFP",
+"ENTJ","ESFJ","ISTP","ESTJ"
+];
+
+// Foto dipilih sendiri oleh setiap pengunjung.
+Object.keys(members).forEach(g => {
+members[g] = members[g].map((m,i)=>({
+name:m[0],
+jp:m[1],
+type:demoTypes[(i*7+3)%demoTypes.length]
+}));
+});
+
+const Q = [
+{axis:0,en:"When you enter a room where you know only a few people, you usually…",ja:"知り合いが少ない場所に入ったとき、あなたはどうする？",a:["Start conversations and meet people","自分から話しかけて人と知り合う"],b:["Observe first and talk when comfortable","まず周りを見て、慣れてから話す"],letters:["E","I"]},
+{axis:0,en:"After a busy day, what helps you recharge?",ja:"忙しい一日のあと、どうやって元気を取り戻す？",a:["Chatting or doing something with friends","友だちと話したり、一緒に何かをする"],b:["Having quiet time by yourself","一人で静かに過ごす"],letters:["E","I"]},
+{axis:0,en:"In a group project, you tend to…",ja:"グループで何かをするとき、あなたはどちらに近い？",a:["Share ideas out loud as they come","思いついたことをすぐに口に出す"],b:["Think it through before sharing","考えをまとめてから共有する"],letters:["E","I"]},
+{axis:0,en:"At a new club or community, you prefer to…",ja:"新しいコミュニティに入ったら、どちらが好き？",a:["Get involved and connect quickly","積極的に参加してすぐ交流する"],b:["Get to know a few people deeply","少人数とじっくり仲良くなる"],letters:["E","I"]},
+{axis:1,en:"When learning something new, you prefer…",ja:"新しいことを学ぶとき、どちらが好き？",a:["Clear examples and practical steps","具体例や実践的な手順"],b:["Big ideas and exploring possibilities","大きなアイデアや可能性を探ること"],letters:["S","N"]},
+{axis:1,en:"When remembering a day, what stands out most?",ja:"一日を振り返るとき、何をよく覚えている？",a:["Specific details and what happened","実際に起きたことや細かい出来事"],b:["The overall feeling and meaning","全体の雰囲気や意味"],letters:["S","N"]},
+{axis:1,en:"You are given a free afternoon. You are more likely to…",ja:"午後に自由な時間ができたら、どちらを選びやすい？",a:["Choose a familiar activity you know you'll enjoy","安心して楽しめる、慣れたことをする"],b:["Try something completely new","まったく新しいことに挑戦する"],letters:["S","N"]},
+{axis:1,en:"When someone explains an idea, you first look for…",ja:"誰かがアイデアを説明するとき、まず何を知りたい？",a:["How it works in real life","実際にどう役立つのか"],b:["What it could become in the future","将来どんな可能性があるのか"],letters:["S","N"]},
+{axis:2,en:"When a friend asks for advice, you usually…",ja:"友だちに相談されたとき、あなたはどうする？",a:["Help them compare options logically","選択肢を論理的に整理してあげる"],b:["Listen carefully and consider their feelings","気持ちを大切にして、よく話を聞く"],letters:["T","F"]},
+{axis:2,en:"During a disagreement, what matters most to you?",ja:"意見が食い違ったとき、何を一番大切にする？",a:["Finding the most consistent solution","筋の通った解決策を見つけること"],b:["Making sure everyone feels respected","みんなが尊重されていると感じること"],letters:["T","F"]},
+{axis:2,en:"When giving feedback, you tend to be…",ja:"誰かにアドバイスをするとき、どちらに近い？",a:["Direct and focused on improvement","率直に、改善点を中心に伝える"],b:["Gentle and mindful of their feelings","相手の気持ちに配慮して伝える"],letters:["T","F"]},
+{axis:2,en:"A difficult decision is easier when you…",ja:"難しい決断をするとき、何を重視すると決めやすい？",a:["Use clear principles and evidence","明確な基準や根拠を使う"],b:["Consider personal values and people involved","自分の価値観や関わる人を考える"],letters:["T","F"]},
+{axis:3,en:"How do you like to approach your plans?",ja:"予定を立てるとき、どちらが好き？",a:["Make a plan and follow it","計画を立てて、その通りに進める"],b:["Keep options open and decide later","選択肢を残して、あとで決める"],letters:["J","P"]},
+{axis:3,en:"When you have a deadline, you usually…",ja:"締め切りがあるとき、あなたはどうする？",a:["Finish early so you can relax","早めに終わらせて安心する"],b:["Work best with flexibility near the end","自由度を残して、流れに合わせて進める"],letters:["J","P"]},
+{axis:3,en:"Your desk or personal space is usually…",ja:"机や自分のスペースは、どんな状態が多い？",a:["Organized so things are easy to find","物の場所が決まっていて整理されている"],b:["Flexible, with things arranged as needed","必要に応じて自由に配置している"],letters:["J","P"]}
+];
+
+const groups={
+nogi:{en:"Nogizaka46",ja:"乃木坂46",color:"#a78bfa"},
+sakura:{en:"Sakurazaka46",ja:"櫻坂46",color:"#f08ab8"},
+hina:{en:"Hinatazaka46",ja:"日向坂46",color:"#65cbbd"}
+};
+
+$("nogiCount").textContent=members.nogi.length+" members";
+$("sakuraCount").textContent=members.sakura.length+" members";
+$("hinaCount").textContent=members.hina.length+" members";
+
+const T={
+en:{
+hero:"Discover which active member from your chosen Sakamichi group shares the closest personality pattern with you.",
+choose:"Choose your group",
+sub:"Each group has its own separate member ranking. Your results will never mix members from different groups.",
+name:"Your name / username (required before starting)",
+placeholder:"Enter a display name",
+start:"Start the 15 questions →",
+note:"For fun only. Member MBTI labels in this demo are illustrative fan-made placeholders, not official personality disclosures.",
+back:"← Back",
+next:"Next →",
+finish:"See my results ✦",
+top:"Your top soulmate",
+explain:"A playful similarity score based on the four MBTI dimensions.",
+upload:"＋ Upload your soulmate member photo",
+photoHelp:"Choose a photo from your device. It will appear in your result and downloaded Story.",
+hello:"Your result",
+caption:"Your personality type",
+download:"↓ Download Story 1080 × 1920",
+again:"Try again",
+home:"Change group",
+disclaimer:"Important: member MBTI types shown here are demo fan interpretations, not official facts. Similarity percentages are entertainment scores, not scientific compatibility measurements. Roster names are based on official member pages.",
+share:"Your story image is generated on this device. No account or upload is required.",
+type:"MBTI profile",
+empty:"Please enter a name and choose a group first.",
+story:"MY SAKAMICHI SOULMATE",
+compat:"PERSONALITY MATCH",
+made:"MADE WITH SAKAMICHI STORY LAB",
+best:"TOP MATCH",
+rank:"GROUP MATCH RANKING"
+},
+
+ja:{
+hero:"選んだグループの現役メンバーから、あなたと性格の傾向が近いメンバーを見つけよう。",
+choose:"グループを選んでください",
+sub:"グループごとにランキングは完全に分かれています。別のグループのメンバーは混ざりません。",
+name:"名前 / ユーザー名（診断を始める前に入力）",
+placeholder:"表示名を入力",
+start:"15問の診断を始める →",
+note:"この診断は娯楽目的です。メンバーのMBTIは公式情報ではなく、デモ用のファン解釈です。",
+back:"← 戻る",
+next:"次へ →",
+finish:"結果を見る ✦",
+top:"あなたのソウルメイト",
+explain:"4つのMBTI指標をもとにした、遊び用の類似度です。",
+upload:"＋ ソウルメイトの写真をアップロード",
+photoHelp:"端末から写真を選ぶと、結果と保存するストーリー画像に表示されます。",
+hello:"診断結果",
+caption:"あなたの性格タイプ",
+download:"↓ ストーリー画像を保存 1080 × 1920",
+again:"もう一度診断",
+home:"グループを変更",
+disclaimer:"重要：メンバーのMBTIはデモ用のファン解釈であり、公式情報ではありません。相性の割合は娯楽目的で、科学的な相性診断ではありません。メンバー名は公式サイトを参考にしています。",
+share:"ストーリー画像はこの端末内で生成されます。アカウント登録やアップロードは不要です。",
+type:"MBTIタイプ",
+empty:"名前を入力し、グループを選んでください。",
+story:"わたしの坂道ソウルメイト",
+compat:"性格マッチ",
+made:"SAKAMICHI STORY LAB",
+best:"ベストマッチ",
+rank:"グループランキング"
+}
+};
+
+let lang="en";
+let selectedGroup="";
+let username="";
+let index=0;
+let answers=[];
+let myType="";
+let sorted=[];
+
+function tr(){return T[lang]}
+
+function setLanguage(){
+lang=$("language").value;
+const t=tr();
+
+$("heroText").textContent=t.hero;
+$("chooseTitle").textContent=t.choose;
+$("chooseSub").textContent=t.sub;
+$("nameLabel").textContent=t.name;
+$("username").placeholder=t.placeholder;
+$("begin").textContent=t.start;
+$("startNote").textContent=t.note;
+$("back").textContent=t.back;
+$("again").textContent=t.again;
+$("home").textContent=t.home;
+$("download").textContent=t.download;
+$("soulmateTitle").textContent=t.top;
+$("scoreExplain").textContent=t.explain;
+$("uploadLabel").textContent=t.upload;
+$("photoHelp").textContent=t.photoHelp;
+$("typeCaption").textContent=t.caption;
+$("disclaimer").textContent=t.disclaimer;
+$("shareNote").textContent=t.share;
+
+renderQuestion();
+}
+
+$("language").addEventListener("change",setLanguage);
+
+function applyTheme(){
+const c=groups[selectedGroup]?.color||"#a88cff";
+
+document.documentElement.style.setProperty("--group-accent",c);
+
+const glow=
+selectedGroup==="sakura"?"#482239":
+selectedGroup==="hina"?"#123b3b":
+"#30204d";
+
+document.documentElement.style.setProperty("--group-glow",glow);
+}
+
+document.querySelectorAll(".group").forEach(b=>{
+b.addEventListener("click",()=>{
+selectedGroup=b.dataset.group;
+applyTheme();
+
+document.querySelectorAll(".group").forEach(x=>{
+x.classList.toggle("selected",x===b);
+});
+
+$("begin").disabled=false;
+});
+});
+
+$("username").addEventListener("input",()=>{
+username=$("username").value.trim();
+});
+
+$("begin").addEventListener("click",()=>{
+username=$("username").value.trim();
+
+if(!username){
+$("username").focus();
+$("username").style.borderColor="#ff7b9b";
+return;
+}
+
+$("username").style.borderColor="";
+index=0;
+answers=[];
+
+$("start").classList.add("hidden");
+$("results").classList.add("hidden");
+$("quiz").classList.remove("hidden");
+
+$("groupLabel").textContent=groups[selectedGroup][lang].toUpperCase();
+
+renderQuestion();
+});
+
+function renderQuestion(){
+if($("quiz").classList.contains("hidden"))return;
+
+const q=Q[index];
+
+$("counter").textContent=(index+1)+" / 15";
+$("progressBar").style.width=((index)/15*100)+"%";
+$("questionText").textContent=q[lang];
+$("choices").innerHTML="";
+
+[q.a,q.b].forEach((choice,i)=>{
+const b=document.createElement("button");
+b.className="choice";
+
+b.innerHTML=`<b>${i===0?"A":"B"}</b>${choice[lang==="en"?0:1]}`;
+
+b.addEventListener("click",()=>{
+answers[index]=i;
+
+if(index<14){
+index++;
+renderQuestion();
+}else{
+showResults();
+}
+});
+
+$("choices").appendChild(b);
+});
+
+$("back").disabled=index===0;
+$("back").style.opacity=index===0?".35":"1";
+}
+
+$("back").addEventListener("click",()=>{
+if(index>0){
+index--;
+renderQuestion();
+}
+});
+
+function calculateType(){
+const counts=[
+{E:0,I:0},
+{S:0,N:0},
+{T:0,F:0},
+{J:0,P:0}
+];
+
+Q.forEach((q,i)=>{
+counts[q.axis][q.letters[answers[i]??0]]++;
+});
+
+return [
+counts[0].E>=counts[0].I?"E":"I",
+counts[1].S>=counts[1].N?"S":"N",
+counts[2].T>=counts[2].F?"T":"F",
+counts[3].J>=counts[3].P?"J":"P"
+].join("");
+}
+
+function score(a,b){
+let matches=0;
+
+for(let i=0;i<4;i++){
+if(a[i]===b[i])matches++;
+}
+
+return 40+matches*15;
+}
+
+function showResults(){
+myType=calculateType();
+
+const list=members[selectedGroup].map(m=>({
+...m,
+score:score(myType,m.type)
+}));
+
+sorted=list.sort((a,b)=>b.score-a.score||a.name.localeCompare(b.name));
+
+const top=sorted[0];
+
+$("quiz").classList.add("hidden");
+$("results").classList.remove("hidden");
+
+$("resultGroup").textContent=groups[selectedGroup][lang].toUpperCase();
+
+$("hello").textContent=
+(lang==="en"?"Hey, ":"こんにちは、")+username+"!";
+
+$("myType").textContent=myType;
+
+// Nama Inggris dan Jepang ditampilkan bersama.
+$("topMember").textContent=top.name+"（"+top.jp+"）";
+
+$("topMemberType").textContent=tr().type+": "+top.type;
+$("topScore").textContent=top.score+"%";
+
+const memberPhoto=$("memberPhoto");
+
+$("photoPlaceholder").classList.remove("hidden");
+memberPhoto.classList.add("hidden");
+memberPhoto.removeAttribute("src");
+$("memberPhotoUpload").value="";
+
+$("progressBar").style.width="100%";
+}
+
+$("again").addEventListener("click",()=>{
+index=0;
+answers=[];
+
+$("results").classList.add("hidden");
+$("quiz").classList.remove("hidden");
+
+renderQuestion();
+});
+
+$("home").addEventListener("click",()=>{
+$("results").classList.add("hidden");
+$("start").classList.remove("hidden");
+});
+
+function rounded(ctx,x,y,w,h,r){
+ctx.beginPath();
+ctx.roundRect(x,y,w,h,r);
+ctx.fill();
+}
+
+function downloadStory(){
+
+const c=$("story");
+const ctx=c.getContext("2d");
+const g=groups[selectedGroup];
+const top=sorted[0];
+const t=tr();
+
+ctx.clearRect(0,0,1080,1920);
+
+let bg=ctx.createLinearGradient(0,0,1080,1920);
+
+bg.addColorStop(
+0,
+selectedGroup==="sakura"?"#281322":
+selectedGroup==="hina"?"#0d2928":
+"#1c1534"
+);
+
+bg.addColorStop(.48,"#17172f");
+bg.addColorStop(1,"#071b20");
+
+ctx.fillStyle=bg;
+ctx.fillRect(0,0,1080,1920);
+
+ctx.fillStyle=g.color;
+ctx.globalAlpha=.16;
+
+ctx.beginPath();
+ctx.arc(930,190,370,0,Math.PI*2);
+ctx.fill();
+
+ctx.beginPath();
+ctx.arc(120,1650,430,0,Math.PI*2);
+ctx.fill();
+
+ctx.globalAlpha=1;
+
+ctx.textAlign="center";
+
+ctx.fillStyle="#d6d0ff";
+ctx.font="bold 28px Arial";
+ctx.fillText("SAKAMICHI STORY LAB",540,120);
+
+ctx.fillStyle="#fff";
+ctx.font="bold 52px Arial";
+ctx.fillText(t.story,540,245);
+
+ctx.fillStyle=g.color;
+ctx.font="bold 32px Arial";
+ctx.fillText(g[lang].toUpperCase(),540,310);
+
+ctx.fillStyle="#b9b4d0";
+ctx.font="28px Arial";
+ctx.fillText(username,540,420);
+
+ctx.fillStyle="#fff";
+ctx.font="bold 170px Arial";
+ctx.fillText(myType,540,610);
+
+ctx.fillStyle="#c7c2d9";
+ctx.font="30px Arial";
+ctx.fillText("YOUR PERSONALITY TYPE",540,675);
+
+ctx.fillStyle="#252844";
+rounded(ctx,110,770,860,520,38);
+
+ctx.strokeStyle=g.color;
+ctx.lineWidth=3;
+ctx.stroke();
+
+ctx.fillStyle="#c8c0ff";
+ctx.font="bold 28px Arial";
+ctx.fillText(t.best,540,850);
+
+ctx.fillStyle="#fff";
+ctx.font="bold 58px Arial";
+ctx.fillText(top.name,540,945);
+
+ctx.fillStyle="#d8d3e8";
+ctx.font="bold 36px Arial";
+ctx.fillText(top.jp,540,1005);
+
+ctx.fillStyle="#bfc4d6";
+ctx.font="28px Arial";
+ctx.fillText("MBTI "+top.type,540,1060);
+
+ctx.fillStyle="#a9f0df";
+ctx.font="bold 112px Arial";
+ctx.fillText(top.score+"%",540,1170);
+
+ctx.fillStyle="#c4c4d4";
+ctx.font="26px Arial";
+ctx.fillText(t.compat,540,1230);
+
+// Foto pilihan pengunjung ikut masuk ke Story.
+const photo=$("memberPhoto");
+
+if(
+photo.complete &&
+photo.naturalWidth>0 &&
+!photo.classList.contains("hidden")
+){
+try{
+
+const ratio=Math.min(
+360/photo.naturalWidth,
+440/photo.naturalHeight
+);
+
+const w=photo.naturalWidth*ratio;
+const h=photo.naturalHeight*ratio;
+
+ctx.save();
+
+ctx.beginPath();
+ctx.roundRect(360,1370,360,440,28);
+ctx.clip();
+
+ctx.drawImage(
+photo,
+540-w/2,
+1590-h/2,
+w,
+h
+);
+
+ctx.restore();
+
+}catch(err){}
+}
+
+ctx.fillStyle="#a5a7ba";
+ctx.font="22px Arial";
+
+ctx.fillText(t.made,540,1855);
+ctx.fillText("Unofficial fan-made entertainment result",540,1890);
+
+const a=document.createElement("a");
+
+a.download="sakamichi-mbti-soulmate-story.png";
+a.href=c.toDataURL("image/png");
+a.click();
+}
+
+// Pengunjung memilih foto sendiri dari perangkat.
+$("memberPhotoUpload").addEventListener("change",event=>{
+
+const file=event.target.files && event.target.files[0];
+
+if(!file)return;
+
+if(!file.type.startsWith("image/")){
+event.target.value="";
+alert("Please choose an image file.");
+return;
+}
+
+const reader=new FileReader();
+
+reader.onload=()=>{
+
+const photo=$("memberPhoto");
+
+photo.onload=()=>{
+photo.classList.remove("hidden");
+$("photoPlaceholder").classList.add("hidden");
+};
+
+photo.onerror=()=>{
+photo.classList.add("hidden");
+$("photoPlaceholder").classList.remove("hidden");
+
+alert("This image could not be loaded. Please choose another photo.");
+};
+
+photo.src=reader.result;
+};
+
+reader.readAsDataURL(file);
+});
+
+$("download").addEventListener("click",downloadStory);
+
+setLanguage();
+</script>
+
+</body>
+</html>
